@@ -7,58 +7,427 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Weller Group Vergleiche</h1>
-    <nav>
-      <a href="index.html">Start</a>
-      <a href="Vergleich.html">Vergleichen</a>
-      <a href="kontakt.html">Kontakt</a>
-    </nav>
-  </header>
-  <main>
-    
-<table>
+
+  <h2>Fahrzeugvergleich</h2>
+
+  <table>
     <tr>
       <th>Fahrzeug</th>
       <th><select class="fahrzeug-wahl" data-spalte="0"></select></th>
       <th><select class="fahrzeug-wahl" data-spalte="1"></select></th>
       <th><select class="fahrzeug-wahl" data-spalte="2"></select></th>
+      <th><select class="fahrzeug-wahl" data-spalte="3"></select></th>
     </tr>
     <tr>
       <th>Leistung</th>
       <td id="leistung-0">-</td>
       <td id="leistung-1">-</td>
       <td id="leistung-2">-</td>
+      <td id="leistung-3">-</td>
     </tr>
     <tr>
-      <th>Gewicht</th>
-      <td id="gewicht-0">-</td>
-      <td id="gewicht-1">-</td>
-      <td id="gewicht-2">-</td>
+      <th>Drehmoment</th>
+      <td id="drehmoment-0">-</td>
+      <td id="drehmoment-1">-</td>
+      <td id="drehmoment-2">-</td>
+      <td id="drehmoment-3">-</td>
+    </tr>
+    <tr>
+      <th>Hubraum</th>
+      <td id="hubraum-0">-</td>
+      <td id="hubraum-1">-</td>
+      <td id="hubraum-2">-</td>
+      <td id="hubraum-3">-</td>
     </tr>
     <tr>
       <th>0–100 km/h</th>
       <td id="sprint-0">-</td>
       <td id="sprint-1">-</td>
       <td id="sprint-2">-</td>
+      <td id="sprint-3">-</td>
+    </tr>
+    <tr>
+      <th>Geschwindigkeit</th>
+      <td id="geschwindigkeit-0">-</td>
+      <td id="geschwindigkeit-1">-</td>
+      <td id="geschwindigkeit-2">-</td>
+      <td id="geschwindigkeit-3">-</td>
+    </tr>
+    <tr>
+      <th>Antriebsart</th>
+      <td id="antriebsart-0">-</td>
+      <td id="antriebsart-1">-</td>
+      <td id="antriebsart-2">-</td>
+      <td id="antriebsart-3">-</td>
+    </tr>
+    <tr>
+      <th>Kraftstoff</th>
+      <td id="kraftstoff-0">-</td>
+      <td id="kraftstoff-1">-</td>
+      <td id="kraftstoff-2">-</td>
+      <td id="kraftstoff-3">-</td>
+    </tr>
+    <tr>
+      <th>Leergewicht</th>
+      <td id="leergewicht-0">-</td>
+      <td id="leergewicht-1">-</td>
+      <td id="leergewicht-2">-</td>
+      <td id="leergewicht-3">-</td>
     </tr>
     <tr>
       <th>Preis</th>
       <td id="preis-0">-</td>
       <td id="preis-1">-</td>
       <td id="preis-2">-</td>
+      <td id="preis-3">-</td>
     </tr>
   </table>
 
   <script>
     // 1. Fahrzeugdaten einfach hier pflegen
     const fahrzeuge = {
-      golf:   { name: "VW Golf GTI",       leistung: "265 PS", gewicht: "1.454 kg", sprint: "5,9 s", preis: "44.500 €" },
-      bmw:    { name: "BMW M340i",         leistung: "374 PS", gewicht: "1.745 kg", sprint: "4,4 s", preis: "73.200 €" },
-      audi:   { name: "Audi S3",           leistung: "333 PS", gewicht: "1.535 kg", sprint: "4,7 s", preis: "55.600 €" },
-      tesla:  { name: "Tesla Model 3 LR",  leistung: "498 PS", gewicht: "1.828 kg", sprint: "4,4 s", preis: "49.990 €" },
-      porsche:{ name: "Porsche 718 Cayman",leistung: "300 PS", gewicht: "1.410 kg", sprint: "4,9 s", preis: "67.800 €" }
+       m135:   { name: "BMW M135",
+       leistung: "300 PS",
+       drehmoment: "400 NM",
+       hubraum: "1998 cm³",
+       sprint: "4,9 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1625 kg",
+       preis: "44.500 €" },
+
+       m235gc:   { name: "BMW M235 Gran Coupé",
+       leistung: "300 PS",
+       drehmoment: "400 NM",
+       hubraum: "1998 cm³",
+       sprint: "4,9 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1650 kg",
+       preis: "60.650 €" },
+
+       m240:   { name: "BMW M240i",
+       leistung: "392 PS",
+       drehmoment: "540 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,3 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1830 kg",
+       preis: "63.600 €" },
+
+       m2:   { name: "BMW M2",
+       leistung: "480 PS",
+       drehmoment: "600 NM",
+       hubraum: "2993 cm³",
+       sprint: "3,7 / 4,2 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb / Heckantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1865 kg / 1815 kg",
+       preis: "81.300 € / 78.300 € " },
+
+       m340dt:   { name: "BMW M340d Touring ",
+       leistung: "340 PS",
+       drehmoment: "700 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,7 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1945 kg",
+       preis: "78.800 €" },
+
+       m340t:   { name: "BMW M340i Touring ",
+       leistung: "392 PS",
+       drehmoment: "540 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,5 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1905 kg",
+       preis: "78.800 €" },
+
+       m350:   { name: "BMW M350 ",
+       leistung: "443 PS",
+       drehmoment: "580 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,1 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1935 kg",
+       preis: "80.900 €" },
+
+       m3:   { name: "BMW M3 ",
+       leistung: "480 PS",
+       drehmoment: "550 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,2 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Hinterradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1790 kg",
+       preis: "96.500 €" },
+
+       m3c:   { name: "BMW M3 Competition",
+       leistung: "530 PS",
+       drehmoment: "650 NM",
+       hubraum: "2993 cm³",
+       sprint: "3.9 s / 3,5 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Hinterradantrieb / Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1815 kg / 1865 kg",
+       preis: "102.700 € / 107.600 €" },
+
+       m3ct:   { name: "BMW M3 Competition Touring",
+       leistung: "530 PS",
+       drehmoment: "650 NM",
+       hubraum: "2993 cm³",
+       sprint: "3,6 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1950 kg",
+       preis: "108.900 €" },
+
+       m440d:   { name: "BMW M440d Coupé",
+       leistung: "340 PS",
+       drehmoment: "700 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,6 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Diesel",
+       leergewicht: "1855 kg",
+       preis: "78.600 €" },
+
+        m440dc:   { name: "BMW M440d Cabrio",
+       leistung: "340 PS",
+       drehmoment: "700 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,6 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Diesel",
+       leergewicht: "2055 kg",
+       preis: "86.200 €" },
+       
+       m440:   { name: "BMW M440i Coupé",
+       leistung: "392 PS",
+       drehmoment: "540 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,4 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1845 kg",
+       preis: "77.600 €" },
+
+       m4:   { name: "BMW M4 Coupé",
+       leistung: "480 PS",
+       drehmoment: "550 NM",
+       hubraum: "2993 cm³",
+       sprint: "4,2 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Hinterradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1785 kg",
+       preis: "98.500 €" },
+
+       m4c:   { name: "BMW M4 Competition Coupé",
+       leistung: "510 PS / 530 PS",
+       drehmoment: "650 NM",
+       hubraum: "2993 cm³",
+       sprint: "3,9 s / 3,5 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Hinterradantrieb / Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1810 kg / 1860 kg",
+       preis: "104.700 € / 109.600 €" },
+
+       m4cc:   { name: "BMW M4 Competition Cabrio",
+       leistung: "530 PS",
+       drehmoment: "650 NM",
+       hubraum: "2993 cm³",
+       sprint: "3,7 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "2010 kg",
+       preis: "114.100 €" },
+
+       i5m60:   { name: "BMW i5 M60",
+       leistung: "601 PS",
+       drehmoment: "795 NM",
+       hubraum: "-",
+       sprint: "3,8 s",
+       geschwindigkeit: "230 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Vollelektrisch",
+       leergewicht: "2370 kg",
+       preis: "100.200 €" },
+
+       i5m60t:   { name: "BMW i5 M60 Touring",
+       leistung: "601 PS",
+       drehmoment: "795 NM",
+       hubraum: "-",
+       sprint: "3,9 s",
+       geschwindigkeit: "230 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Vollelektrisch",
+       leergewicht: "2425 kg",
+       preis: "102.200 €" },
+
+       m5:   { name: "BMW M5",
+       leistung: "727 PS",
+       drehmoment: "1000 NM",
+       hubraum: "4395 cm³",
+       sprint: "3,5 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2515 kg",
+       preis: "145.200 €" },
+
+       m5t:   { name: "BMW M5 Touring",
+       leistung: "727 PS",
+       drehmoment: "1000 NM",
+       hubraum: "4395 cm³",
+       sprint: "3,6 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2555 kg",
+       preis: "147.200 €" },
+
+       m760e:   { name: "BMW M760e",
+       leistung: "612 PS",
+       drehmoment: "800 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,1 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2560 kg",
+       preis: "159.900 €" },
+
+       i7m70:   { name: "BMW i7 M60",
+       leistung: "680 PS",
+       drehmoment: "1015 NM",
+       hubraum: "-",
+       sprint: "3,8 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Vollelektrisch",
+       leergewicht: "2845 kg",
+       preis: "182.400 €" },
+
+       x1m35i:   { name: "BMW X1 M35i",
+       leistung: "300 PS",
+       drehmoment: "400 NM",
+       hubraum: "1998 cm³",
+       sprint: "5,4 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1740 kg",
+       preis: "65.600 €" },
+
+       x2m35i:   { name: "BMW X2 M35i",
+       leistung: "300 PS",
+       drehmoment: "400 NM",
+       hubraum: "1998 cm³",
+       sprint: "5,4 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "1770 kg",
+       preis: "67.100 €" },
+
+       x3m50:   { name: "BMW X3 M50",
+       leistung: "443 PS",
+       drehmoment: "580 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,4 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "2040 kg",
+       preis: "85.200 €" },
+
+       x5m60e:   { name: "BMW X5 M60e",
+       leistung: "612 PS",
+       drehmoment: "800 NM",
+       hubraum: "2998 cm³",
+       sprint: "4,2 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2715 kg",
+       preis: "125.000 €" },
+
+       x6m60:   { name: "BMW X6 M60i",
+       leistung: "530 PS",
+       drehmoment: "750 NM",
+       hubraum: "4395 cm³",
+       sprint: "4,3 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "2390 kg",
+       preis: "123.500 €" },
+
+       x6mc:   { name: "BMW X6 M Competition",
+       leistung: "625 PS",
+       drehmoment: "750 NM",
+       hubraum: "4395 cm³",
+       sprint: "3,9 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "2445 kg",
+       preis: "171.900 €" },
+
+       x7m60:   { name: "BMW X7 M60i",
+       leistung: "530 PS",
+       drehmoment: "750 NM",
+       hubraum: "4395 cm³",
+       sprint: "4,7 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Benzin",
+       leergewicht: "2675 kg",
+       preis: "138.000 €" },
+
+       xm50:   { name: "BMW XM 50e",
+       leistung: "476 PS",
+       drehmoment: "700 NM",
+       hubraum: "2998 cm³",
+       sprint: "5,1 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2695 kg",
+       preis: "135.500 €" },
+
+       xml:   { name: "BMW XM Label",
+       leistung: "748 PS",
+       drehmoment: "1000 NM",
+       hubraum: "4395 cm³",
+       sprint: "3,8 s",
+       geschwindigkeit: "250 km/h",
+       antriebsart: "Allradantrieb",
+       kraftstoff: "Plug-in-Hybrid",
+       leergewicht: "2800 kg",
+       preis: "185.800 €" },  
     };
+
     const auswahlFelder = document.querySelectorAll('.fahrzeug-wahl');
 
     // 2. Dropdowns mit Fahrzeugen füllen
@@ -71,24 +440,30 @@
       // 3. Bei Änderung die passende Spalte aktualisieren
       select.addEventListener('change', () => {
         const auto = fahrzeuge[select.value];
-        document.getElementById(`leistung-${index}`).textContent = auto ? auto.leistung : '-';
-        document.getElementById(`gewicht-${index}`).textContent  = auto ? auto.gewicht  : '-';
+        document.getElementById(`leistung-${index}`).textContent = auto ? auto.leistung : '-'; 
+        document.getElementById(`drehmoment-${index}`).textContent = auto ? auto.drehmoment : '-'; 
+        document.getElementById(`hubraum-${index}`).textContent  = auto ? auto.hubraum  : '-';
         document.getElementById(`sprint-${index}`).textContent   = auto ? auto.sprint   : '-';
+        document.getElementById(`geschwindigkeit-${index}`).textContent   = auto ? auto.geschwindigkeit   : '-';
+        document.getElementById(`antriebsart-${index}`).textContent    = auto ? auto.antriebsart    : '-';
+        document.getElementById(`kraftstoff-${index}`).textContent    = auto ? auto.kraftstoff    : '-';
+        document.getElementById(`leergewicht-${index}`).textContent    = auto ? auto.leergewicht    : '-';
         document.getElementById(`preis-${index}`).textContent    = auto ? auto.preis    : '-';
       });
     });
   </script>
 
+
+
+
+ 
+
+
+
+ 
+
    
 
-
-
-
-
-      
-    
-
-  
   </main>
 
   <footer>
