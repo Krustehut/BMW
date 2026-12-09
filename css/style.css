@@ -24,3 +24,17 @@ footer {
   color: #666;
   padding: 16px;
 }
+body {
+  /* Hier deinen Bildlink zwischen die Anführungszeichen einfügen */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url("DEIN-BILD-LINK-HIER");
+  
+  /* Sorgt dafür, dass das Bild den ganzen Bildschirm füllt und nicht gekachelt wird */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  
+  /* Schöne Standard-Schriftart für die ganze Seite */
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
