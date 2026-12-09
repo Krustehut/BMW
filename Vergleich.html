@@ -16,25 +16,73 @@
     </nav>
   </header>
   <main>
-    <tabel>
-      <table>
-  <tr>
-    <th>Info</th>
-    <th>Fahrzeug 1</th>
-    <th>Fahrzeug 2</th>
-    <th>Fahrzeug 3</th>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
+    
+<table>
+    <tr>
+      <th>Fahrzeug</th>
+      <th><select class="fahrzeug-wahl" data-spalte="0"></select></th>
+      <th><select class="fahrzeug-wahl" data-spalte="1"></select></th>
+      <th><select class="fahrzeug-wahl" data-spalte="2"></select></th>
+      <th><select class="fahrzeug-wahl" data-spalte="3"></select></th>
+    </tr>
+    <tr>
+      <th>Leistung</th>
+      <td id="leistung-0">-</td>
+      <td id="leistung-1">-</td>
+      <td id="leistung-2">-</td>
+      <td id="leistung-3">-</td>
+    </tr>
+    <tr>
+      <th>Gewicht</th>
+      <td id="gewicht-0">-</td>
+      <td id="gewicht-1">-</td>
+      <td id="gewicht-2">-</td>
+      <td id="gewicht-3">-</td>
+    </tr>
+    <tr>
+      <th>0–100 km/h</th>
+      <td id="sprint-0">-</td>
+      <td id="sprint-1">-</td>
+      <td id="sprint-2">-</td>
+      <td id="sprint-3">-</td>
+    </tr>
+    <tr>
+      <th>Preis</th>
+      <td id="preis-0">-</td>
+      <td id="preis-1">-</td>
+      <td id="preis-2">-</td>
+      <td id="preis-3">-</td>
+    </tr>
+  </table>
+
+  <script>
+    // 1. Fahrzeugdaten einfach hier pflegen
+    const fahrzeuge = {
+      golf:   { name: "VW Golf GTI",       leistung: "265 PS", gewicht: "1.454 kg", sprint: "5,9 s", preis: "44.500 €" },
+      bmw:    { name: "BMW M340i",         leistung: "374 PS", gewicht: "1.745 kg", sprint: "4,4 s", preis: "73.200 €" },
+      audi:   { name: "Audi S3",           leistung: "333 PS", gewicht: "1.535 kg", sprint: "4,7 s", preis: "55.600 €" },
+      tesla:  { name: "Tesla Model 3 LR",  leistung: "498 PS", gewicht: "1.828 kg", sprint: "4,4 s", preis: "49.990 €" },
+      porsche:{ name: "Porsche 718 Cayman",leistung: "300 PS", gewicht: "1.410 kg", sprint: "4,9 s", preis: "67.800 €" }
+    };
+    const auswahlFelder = document.querySelectorAll('.fahrzeug-wahl');
+
+    // 2. Dropdowns mit Fahrzeugen füllen
+    auswahlFelder.forEach((select, index) => {
+      select.innerHTML = '<option value="">-- Bitte wählen --</option>';
+      for (const [key, daten] of Object.entries(fahrzeuge)) {
+        select.innerHTML += `<option value="${key}">${daten.name}</option>`;
+      }
+
+      // 3. Bei Änderung die passende Spalte aktualisieren
+      select.addEventListener('change', () => {
+        const auto = fahrzeuge[select.value];
+        document.getElementById(`leistung-${index}`).textContent = auto ? auto.leistung : '-';
+        document.getElementById(`gewicht-${index}`).textContent  = auto ? auto.gewicht  : '-';
+        document.getElementById(`sprint-${index}`).textContent   = auto ? auto.sprint   : '-';
+        document.getElementById(`preis-${index}`).textContent    = auto ? auto.preis    : '-';
+      });
+    });
+  </script>
       
     
 
